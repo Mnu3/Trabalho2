@@ -68,3 +68,46 @@ nav a {
 .card-carro p {
     margin-top: 10px;
 }
+
+
+.formulario-anuncio {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.formulario-anuncio h2 {
+    margin-bottom: 10px;
+}
+
+.formulario-anuncio p {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.formulario-anuncio label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.formulario-anuncio input,
+.formulario-anuncio textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.formulario-anuncio button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #e63946;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

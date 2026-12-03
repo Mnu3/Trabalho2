@@ -11,6 +11,11 @@ class Home extends BaseController
         $carroModel = new carroModel();
         $dados['carros'] = $carroModel->findAll();
 
-        return view('index');
+        return view('index', $dados);
+    }
+
+    public function cadastrar(): string
+    {
+        return view('cadastrar');
     }
 }
