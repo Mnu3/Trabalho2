@@ -36,21 +36,33 @@
         <section class="anuncios">
             <h2>Os melhores para você</h2>
 
-            <div class="lista-carros">
+           <div class="lista-carros">
 
-                <div class="card-carro">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBEH8XFww7IN7ZV9Ltmr37sbGqjzdXI7bXPUtAKXbCD92A6Sc4iqkG6oc&s=10"
-                         alt="Foto do veículo">
+                <?php foreach ($carros as $carro): ?>
 
-                    <h3>Volkswagen Polo 1.6</h3>
-                    <p>2006 | 150.000 km</p>
-                    <h3>R$ 25.000,00</h3>
-                </div>
+                    <div class="card-carro">
+
+                        <h3>
+                            <?= esc($carro['marca']) ?>
+                            <?= esc($carro['modelo']) ?>
+                        </h3>
+
+                            <p>
+                                <?= esc($carro['ano']) ?> |
+                                <?= esc($carro['quilometragem']) ?> km
+                            </p>
+
+                        <h3>
+                            R$ <?= number_format($carro['preco'], 2, ',', '.') ?>
+                        </h3>
+
+                    </div>
+
+                <?php endforeach; ?>
 
             </div>
+
         </section>
-
     </main>
-
 </body>
 </html>
