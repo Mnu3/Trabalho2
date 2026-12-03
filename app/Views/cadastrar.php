@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarMarket - Anunciar carro</title>
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('style.css') ?>">
 </head>
 <body>
 
@@ -12,7 +12,7 @@
     <h1>CarMarket</h1>
     <nav>
         <a href="<?= base_url('/') ?>">Início</a>
-        <a href="<?= base_url('veiculos/cadastrar') ?>">Anunciar carro</a>
+        <a href="<?= base_url('cadastrar') ?>">Anunciar carro</a>
     </nav>
 </header>
 
@@ -21,7 +21,7 @@
     <h2>Cadastre seu carro</h2>
     <p>Preencha os dados abaixo para anunciar seu carro.</p>
 
-    <form action="<?= base_url('veiculos/salvar') ?>" method="post">
+    <form action="<?= base_url('salvar') ?>" method="post">
 
         <?= csrf_field() ?>
 
