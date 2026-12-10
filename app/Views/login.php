@@ -21,7 +21,6 @@
     <main class="formulario-anuncio">
 
         <h2>Entrar</h2>
-        <p>Faça login para acessar o painel administrativo</p>
 
         <?php if (session()->getFlashdata('erro')): ?>
             <p style="color: red;">
@@ -29,7 +28,7 @@
             </p>
         <?php endif; ?>
 
-        <form action="<?= base_url('autenticar') ?>" method="post">
+        <form action="<?= base_url('logar') ?>" method="post">
 
             <?= csrf_field() ?>
 

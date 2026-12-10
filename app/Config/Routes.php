@@ -6,6 +6,10 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 $routes->get('cadastrar', 'Home::cadastrar');
 $routes->post('salvar', 'Home::salvar');
+//VENDEDOR LOGIN
 $routes->get('login', 'Login::login');
 $routes->post('logar', 'Login::logar');
 $routes->get('sair', 'Login::sair');
+
+// PAINEL 
+$routes->get('painel', 'Painel::index');

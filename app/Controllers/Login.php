@@ -16,29 +16,30 @@ class Login extends BaseController
         $email = $this->request->getPost('email');
         $senha = $this->request->getPost('senha');
 
-        $vendedorModel = new VendedorModel();
+        $vendedorModel = new vendedorModel();
 
         $vendedor = $vendedorModel
             ->where('email', $email)
             ->first();
 
-
-        if(!$vendedor || !password_verify($senha, $vendedor['senha'])){
-            return redirect()->to('/login')->with('erro', 'E-mail ou senha incorretos!');
+        if (!$vendedor || !password_verify($senha, $vendedor['senha'])) {
+            return redirect()->to('/login')
+                ->with('erro', 'E-mail ou senha incorretos!');
         }
-          session()->set([
+
+        session()->set([
             'id_vendedor' => $vendedor['id_vendedor'],
             'nome_vendedor' => $vendedor['nome'],
             'logado' => true
-        ]); 
-        
+        ]);
+
         return redirect()->to('/painel');
     }
-     public function sair()
+
+    public function sair()
     {
         session()->destroy();
 
         return redirect()->to('/');
     }
 }
-    
