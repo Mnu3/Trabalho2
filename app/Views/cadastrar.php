@@ -12,7 +12,6 @@
     <h1>CarMarket</h1>
     <nav>
         <a href="<?= base_url('/') ?>">Início</a>
-        <a href="<?= base_url('cadastrar') ?>">Anunciar carro</a>
     </nav>
 </header>
 

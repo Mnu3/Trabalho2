@@ -48,6 +48,18 @@
 
             </div>
 
+            <a href="<?= site_url('painel/editar/' . $carro['id_carro']) ?>">
+                <button type="button">Editar</button>
+            </a>
+
+            <form action="<?= site_url('painel/excluir/' . $carro['id_carro']) ?>" method="post">
+
+                <?= csrf_field() ?>
+
+                <button type="submit">Excluir</button>
+
+            </form>
+
         <?php endforeach; ?>
 
     </main>

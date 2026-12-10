@@ -13,3 +13,8 @@ $routes->get('sair', 'Login::sair');
 
 // PAINEL 
 $routes->get('painel', 'Painel::index');
+
+// EDITAR E EXCLUIR
+$routes->get('painel/editar/(:num)', 'Painel::editar/$1');
+$routes->post('painel/atualizar/(:num)', 'Painel::atualizar/$1');
+$routes->post('painel/excluir/(:num)', 'Painel::excluir/$1');
