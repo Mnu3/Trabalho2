@@ -16,11 +16,19 @@ class Home extends BaseController
 
     public function cadastrar(): string
     {
+        if (!session()->get('logado')) {
+        return redirect()->to('/login');
+        }
+
         return view('cadastrar');
     }
 
     public function salvar()
     {
+        if (!session()->get('logado')) {
+        return redirect()->to('/login');
+        }
+        
         $regras = [
             'marca' => 'required|max_length[50]',
             'modelo' => 'required|max_length[100]',
@@ -36,10 +44,10 @@ class Home extends BaseController
                 ->with('erros', $this->validator->getErrors());
         }
 
-        $carroModel = new CarroModel();
+        $carroModel = new carroModel();
 
         $carroModel->insert([
-            'id_vendedor' => 1,
+            'id_vendedor' => session()->get('id_vendedor'),
             'marca' => $this->request->getPost('marca'),
             'modelo' => $this->request->getPost('modelo'),
             'ano' => $this->request->getPost('ano'),

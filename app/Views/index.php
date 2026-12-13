@@ -40,20 +40,21 @@
                 <?php foreach ($carros as $carro): ?>
 
                     <div class="card-carro">
+                        <img src="<?= base_url('imagens/2014-02-20-audi2.png') ?>"
+                        alt="Imagem ficiticia dos carros">
+                            <h3>
+                                <?= esc($carro['marca']) ?>
+                                <?= esc($carro['modelo']) ?>
+                            </h3>
 
-                        <h3>
-                            <?= esc($carro['marca']) ?>
-                            <?= esc($carro['modelo']) ?>
-                        </h3>
+                                <p>
+                                    <?= esc($carro['ano']) ?> |
+                                    <?= esc($carro['quilometragem']) ?> km
+                                </p>
 
-                            <p>
-                                <?= esc($carro['ano']) ?> |
-                                <?= esc($carro['quilometragem']) ?> km
-                            </p>
-
-                        <h3>
-                            R$ <?= number_format($carro['preco'], 2, ',', '.') ?>
-                        </h3>
+                            <h3>
+                                R$ <?= number_format($carro['preco'], 2, ',', '.') ?>
+                            </h3>
 
                     </div>
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CarMarket - Painel</title>
+    <title>CarMarket - Painel Administrativo</title>
 
     <link rel="stylesheet" href="<?= base_url('style.css') ?>">
 </head>
@@ -20,47 +20,81 @@
         </nav>
     </header>
 
-    <main>
+    <main class="painel">
 
-        <h2>Painel Administrativo</h2>
+        <div class="painel-topo">
+            <div>
+                <h2>Painel Administrativo</h2>
+                <p>Gerencie os veiculos anunciados no CarMarket.</p>
+            </div>
 
-        <a href="<?= base_url('cadastrar') ?>">
-            <button>Cadastrar veículo</button>
-        </a>
+            <a href="<?= base_url('cadastrar') ?>" class="botao botao-principal">
+                + Cadastrar veículo
+            </a>
+        </div>
 
-        <h2>Meus veículos cadastrados</h2>
+        <section class="secao-painel">
 
-        <?php foreach ($carros as $carro): ?>
+            <h2>Meus veiculos cadastrados</h2>
 
-            <div class="card-carro">
+            <div class="lista-painel">
 
-                <h3>
-                    <?= esc($carro['marca']) ?>
-                    <?= esc($carro['modelo']) ?>
-                </h3>
+                    <?php foreach ($carros as $carro): ?>
 
-                <p>Ano: <?= esc($carro['ano']) ?></p>
+                        <div class="card-painel">
 
-                <p>
-                    Preço: R$
-                    <?= number_format($carro['preco'], 2, ',', '.') ?>
-                </p>
+                            <img src="<?= base_url('imagens/2014-02-20-audi2.png') ?>"
+                                 alt="Imagem ficticia do veiculo">
+
+                            <div class="informacoes-carro">
+
+                                <h3>
+                                    <?= esc($carro['marca']) ?>
+                                    <?= esc($carro['modelo']) ?>
+                                </h3>
+
+                                <p>Ano: <?= esc($carro['ano']) ?></p>
+
+                                <p>
+                                    Quilometragem:
+                                    <?= esc($carro['quilometragem']) ?> km
+                                </p>
+
+                                <h3 class="preco-carro">
+                                    R$ <?= number_format($carro['preco'], 2, ',', '.') ?>
+                                </h3>
+
+                            </div>
+
+                            <div class="acoes-carro">
+
+                                <a href="<?= site_url('painel/editar/' . $carro['id_carro']) ?>"
+                                   class="botao botao-editar">
+                                    Editar
+                                </a>
+
+                                <form action="<?= site_url('painel/excluir/' . $carro['id_carro']) ?>"
+                                      method="post"
+                                      onsubmit="return confirm('Deseja realmente excluir este veículo?')">
+
+                                    <?= csrf_field() ?>
+
+                                    <button type="submit" class="botao botao-excluir">
+                                        Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
 
             </div>
 
-            <a href="<?= site_url('painel/editar/' . $carro['id_carro']) ?>">
-                <button type="button">Editar</button>
-            </a>
-
-            <form action="<?= site_url('painel/excluir/' . $carro['id_carro']) ?>" method="post">
-
-                <?= csrf_field() ?>
-
-                <button type="submit">Excluir</button>
-
-            </form>
-
-        <?php endforeach; ?>
+        </section>
 
     </main>
 

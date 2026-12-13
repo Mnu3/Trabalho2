@@ -111,3 +111,145 @@ nav a {
     border-radius: 5px;
     cursor: pointer;
 }
+
+.lista-carros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card-carro {
+    background-color: white;
+    width: 100%;
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+}
+
+.card-carro:hover {
+    transform: translateY(-5px);
+}
+
+.card-carro img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-carro h3,
+.card-carro p {
+    margin: 12px 15px;
+}
+
+.card-carro h3:last-child {
+    color: #e63946;
+    margin-bottom: 18px;
+}
+.painel {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 30px;
+    min-height: 70vh;
+}
+
+.painel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 3px solid #e63946;
+}
+
+.painel-topo h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.painel-topo p {
+    color: #666;
+}
+
+.secao-painel h2 {
+    margin-bottom: 20px;
+}
+
+.lista-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-painel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card-painel img {
+    width: 160px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.informacoes-carro {
+    flex: 1;
+}
+
+.informacoes-carro h3 {
+    margin-bottom: 10px;
+}
+
+.informacoes-carro p {
+    margin-bottom: 7px;
+    color: #666;
+}
+
+.preco-carro {
+    color: #e63946;
+}
+
+.acoes-carro {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.acoes-carro form {
+    margin: 0;
+}
+
+.botao {
+    display: inline-block;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.botao-principal,
+.botao-excluir {
+    background-color: #e63946;
+}
+
+.botao-editar {
+    background-color: #202020;
+}
+
+.botao:hover {
+    opacity: 0.85;
+}
+
