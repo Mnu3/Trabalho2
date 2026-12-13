@@ -18,3 +18,7 @@ $routes->get('painel', 'Painel::index');
 $routes->get('painel/editar/(:num)', 'Painel::editar/$1');
 $routes->post('painel/atualizar/(:num)', 'Painel::atualizar/$1');
 $routes->post('painel/excluir/(:num)', 'Painel::excluir/$1');
+
+// CADASTRO DO VENDEDOR
+$routes->get('cadastro-vendedor', 'Login::cadastro');
+$routes->post('cadastro-vendedor', 'Login::registrar');

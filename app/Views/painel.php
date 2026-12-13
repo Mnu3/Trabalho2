@@ -45,7 +45,7 @@
 
                             <img src="<?= base_url('imagens/2014-02-20-audi2.png') ?>"
                                  alt="Imagem ficticia do veiculo">
-
+                            //aq eu deixei uma imagem padrao mso pq acho q fazer um sistema de upload de fotos e ia ser mto dificil no momemnto e no tempo para entregar o trabalho entt dps q entregar quero continuar esse proj ate fazer essa parte de upload
                             <div class="informacoes-carro">
 
                                 <h3>

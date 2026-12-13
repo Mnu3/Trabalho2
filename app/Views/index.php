@@ -17,6 +17,7 @@
         <nav>
             <a href="<?= site_url('cadastrar') ?>">Anunciar veículo</a>
             <a href="<?= site_url('login') ?>">Entrar</a>
+            <a href="<?= site_url('cadastro-vendedor') ?>">Criar conta</a>
         </nav>
     </header>
 
